@@ -216,7 +216,7 @@ def update_environment_based_on_score(score):
         weather_effect = "volcano"
 def scale_difficulty_with_score(score, level):
     obstacle_spawn_rate = max(30, 60 - level * 5)
-    sami.set_obstacle_spawn_rate(obstacle_spawn_rate)
+    obstacles.set_obstacle_spawn_rate(obstacle_spawn_rate)
     return obstacle_spawn_rate
 def reset_game_state():
     global game_state, game_time, camera_shake, camera_zoom
@@ -230,9 +230,9 @@ def reset_game_state():
     day_night_cycle = "day"
     for layer in bg_layers:
         layer["offset"] = 0
-    naimur.reset_player()
-    sami.reset_game()
-    tithi.reset_scoring()
+    player.reset_player()
+    obstacles.reset_game()
+    scoring.reset_scoring()
     print("=" * 60)
     print("GAME RESET - All systems reinitialized!")
     print("=" * 60)
@@ -244,12 +244,12 @@ def draw_text(x, y, text):
     except:
         pass
 def draw_hud():
-    tithi.draw_score_hud(500, 750)
-    tithi.draw_level_hud(500, 720)
+    scoring.draw_score_hud(500, 750)
+    scoring.draw_level_hud(500, 720)
     glColor3f(1.0, 1.0, 1.0)
-    player_speed = naimur.get_player_speed()
+    player_speed = player.get_player_speed()
     draw_text(500, 690, f"Speed: {player_speed:.1f}")
-    lives = sami.get_lives()
+    lives = obstacles.get_lives()
     for i in range(lives):
         x = 500 + i * 30
         y = 650
@@ -270,7 +270,7 @@ def draw_hud():
     else:
         glColor3f(0.5, 0.5, 1.0)
         draw_text(20, 560, "VIEW: 3rd Person")
-    multiplier = tithi.get_zone_multiplier()
+    multiplier = scoring.get_zone_multiplier()
     if multiplier > 1:
         glColor3f(1.0, 0.84, 0.0)
         draw_text(500, 620, f"x{multiplier} BONUS ZONE!")
@@ -282,7 +282,7 @@ def draw_game_over():
     glDisable(GL_BLEND)
     glColor3f(1.0, 0.2, 0.2)
     draw_text(480, 450, "GAME OVER!")
-    tithi.draw_game_over_stats(420, 400)
+    scoring.draw_game_over_stats(420, 400)
     glColor3f(1.0, 1.0, 1.0)
     draw_text(450, 340, "Press R to Restart")
 def draw_pause_screen():
@@ -298,15 +298,15 @@ def draw_pause_screen():
 def display():
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
     glLoadIdentity()
-    player_x, player_y = naimur.get_player_position()
-    player_speed = naimur.get_player_speed()
+    player_x, player_y = player.get_player_position()
+    player_speed = player.get_player_speed()
     setup_camera_view(player_x, player_y, player_speed)
     apply_camera_shake()
     draw_prehistoric_background()
     draw_prehistoric_road()
-    sami.draw_obstacles()
-    sami.draw_life_tokens()
-    naimur.draw_skateboard_character()
+    obstacles.draw_obstacles()
+    obstacles.draw_life_tokens()
+    player.draw_skateboard_character()
     draw_weather_effects()
     draw_hud()
     if game_state == "game_over":
@@ -318,28 +318,28 @@ def update():
     global game_state, game_time
     if game_state == "playing":
         game_time += 1
-        player_speed = naimur.get_player_speed()
-        score = tithi.get_score()
-        level = tithi.get_level()
+        player_speed = player.get_player_speed()
+        score = scoring.get_score()
+        level = scoring.get_level()
         update_background(player_speed)
-        naimur.update_player_movement()
-        sami.update_obstacles(player_speed)
-        sami.update_life_tokens(player_speed)
-        player_x, player_y = naimur.get_player_position()
-        player_width = naimur.get_character_width()
-        player_height = naimur.get_character_height()
-        collision = sami.handle_obstacle_collisions(player_x, player_y, player_width, player_height)
+        player.update_player_movement()
+        obstacles.update_obstacles(player_speed)
+        obstacles.update_life_tokens(player_speed)
+        player_x, player_y = player.get_player_position()
+        player_width = player.get_character_width()
+        player_height = player.get_character_height()
+        collision = obstacles.handle_obstacle_collisions(player_x, player_y, player_width, player_height)
         if collision:
             trigger_camera_shake(10)
-            naimur.handle_collision()
-            if sami.get_lives() <= 0:
+            player.handle_collision()
+            if obstacles.get_lives() <= 0:
                 game_state = "game_over"
-        token_collected = sami.handle_token_collection(player_x, player_y, player_width, player_height)
+        token_collected = obstacles.handle_token_collection(player_x, player_y, player_width, player_height)
         if token_collected:
             trigger_camera_shake(3)
             trigger_camera_zoom(1.15, 20)
-        tithi.update_score(player_speed, game_state)
-        tithi.update_level_progression(tithi.update_difficulty)
+        scoring.update_score(player_speed, game_state)
+        scoring.update_level_progression(scoring.update_difficulty)
         update_environment_based_on_score(score)
         scale_difficulty_with_score(score, level)
         global camera_zoom
@@ -347,10 +347,10 @@ def update():
             camera_zoom = max(1.0, camera_zoom - 0.01)
         elif camera_zoom < 1.0:
             camera_zoom = min(1.0, camera_zoom + 0.01)
-        if game_time % tithi.get_obstacle_spawn_rate_from_difficulty() == 0:
-            sami.spawn_obstacle()
+        if game_time % scoring.get_obstacle_spawn_rate_from_difficulty() == 0:
+            obstacles.spawn_obstacle()
         if random.randint(0, 300) == 0:
-            sami.spawn_life_token()
+            obstacles.spawn_life_token()
     glutPostRedisplay()
 def keyboard_handler(key, x, y):
     global game_state
@@ -369,26 +369,26 @@ def keyboard_handler(key, x, y):
     if game_state != "playing":
         return
     if key == b' ' or key == b'w' or key == b'W':
-        naimur.jump()
+        player.jump()
     if key == b's' or key == b'S':
-        naimur.slide()
+        player.slide()
     if key == b'a' or key == b'A':
-        naimur.move_left()
+        player.move_left()
     if key == b'd' or key == b'D':
-        naimur.move_right()
+        player.move_right()
     if key == b'c' or key == b'C' or key == b'v' or key == b'V':
         toggle_camera_mode()
 def special_keyboard_handler(key, x, y):
     if game_state != "playing":
         return
     if key == GLUT_KEY_LEFT:
-        naimur.move_left()
+        player.move_left()
     elif key == GLUT_KEY_RIGHT:
-        naimur.move_right()
+        player.move_right()
     elif key == GLUT_KEY_DOWN:
-        naimur.slide()
+        player.slide()
     elif key == GLUT_KEY_UP:
-        naimur.jump()
+        player.jump()
 def init():
     glClearColor(0.0, 0.0, 0.0, 1.0)
     glMatrixMode(GL_PROJECTION)
