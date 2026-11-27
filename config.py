@@ -1,0 +1,37 @@
+import math
+
+class Config:
+    W, H = 1280, 800
+    FPS = 60
+    TARGET_DT = 1.0 / FPS
+
+    ROAD_LEFT, ROAD_RIGHT = 380, 900
+    LANES = [440, 560, 680, 800]
+    LANE_COUNT = len(LANES)
+
+    PLAYER_W, PLAYER_H = 34, 58
+    PLAYER_SLIDE_H = 26
+    GROUND_Y = 150.0
+    GRAVITY = -0.9
+    JUMP_VELOCITY = 19.0
+    COYOTE_TIME = 6
+    JUMP_BUFFER = 8
+    SLIDE_FRAMES = 34
+    BASE_SPEED = 2.2
+    MAX_SPEED = 16.0
+    ACCEL = 0.018
+
+    OBSTACLE_SPAWN_MIN = 28
+    OBSTACLE_SPAWN_MAX = 72
+    TOKEN_SPAWN_CHANCE = 1 / 260
+    SCORE_PER_METER = 1.0
+    ZONE_LENGTH = 600
+
+    FOV_BASE = 60.0
+    FOV_FIRST_PERSON = 78.0
+    CAM_LERP = 0.12
+    SHAKE_DECAY = 0.82
+
+    SKY_DAY   = (0.52, 0.74, 1.00)
+    SKY_DUSK  = (0.95, 0.48, 0.30)
+    SKY_NIGHT = (0.04, 0.05, 0.14)
