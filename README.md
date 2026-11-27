@@ -1,22 +1,14 @@
-# Skateboard Runner - Subway Style & Time Travel
+# Skateboard Runner - Prehistoric Theme
 
-A fully playable 3D perspective endless runner built with Python and OpenGL (PyOpenGL). The game features a Subway Surfers-style 3-lane track, fully animated 3D wireframe obstacles, and a dynamic background engine that shifts between 6 different historical eras as you level up.
+A fully playable 2D perspective endless runner built with Python and OpenGL (PyOpenGL). The game features a 4-lane track, 2D obstacle generation, a dynamic camera system (1st/3rd person), and a parallax prehistoric background.
 
 ## 🚀 Features
 
-- **Perspective 3D Rendering**: A true 3D lane runner built entirely with custom line-drawing algorithms. The road and obstacles use mathematical perspective projection to create depth.
-- **Dynamic Time-Travel Backgrounds**: The environment seamlessly shifts every 3 levels through 6 distinct eras:
-  - 🦕 **Dinosaur**: Volcanoes and ferns.
-  - 🌋 **Lava**: Dark caves and glowing lava pits.
-  - 💾 **Digital**: Neon grids and a cyberpunk sun.
-  - 🗿 **Stone**: Massive grey pillars.
-  - ❄️ **Ice**: Pale blue sky and icebergs.
-  - 🏙️ **Modern**: Skyscrapers with glowing windows.
-- **Custom Animation Engine**: Built from scratch to mimic CSS/GSAP behaviors:
-  - **Screen Shake**: Violent decay-based camera shake on collision.
-  - **Player Tilt**: The skater leans into turns when switching lanes.
-  - **Moving Track**: Scrolling track slats that speed up with the player.
-- **Advanced Physics**: Coyote time, jump buffering, and variable gravity for ultra-responsive controls.
+- **2D Rendering Engine**: Built from scratch using custom geometric primitives and OpenGL.
+- **Dynamic Camera System**: Toggle between standard Third-Person view and an action-packed First-Person view.
+- **Prehistoric Environment**: Parallax scrolling background with mountains, volcanoes, and pterodactyls. The sky shifts from day to dusk to night as your score increases.
+- **Weather Effects**: Dust storms and volcanic ash appear as the game gets harder.
+- **Advanced Physics**: Jumping, sliding, and lane-switching with screen-shake collision feedback.
 
 ## 🎮 Controls
 
@@ -26,20 +18,21 @@ A fully playable 3D perspective endless runner built with Python and OpenGL (PyO
 | `D` or `→` | Move Right |
 | `W`, `↑`, or `Space` | Jump |
 | `S` or `↓` | Slide |
+| `C` or `V` | Toggle Camera View |
 | `P` | Pause / Resume |
 | `R` | Restart Game |
 | `ESC` | Quit |
 
 ## 🛠️ Project Structure
 
-The project is highly modular. Each file has a single responsibility:
+The project is modular. Each file handles a specific feature:
 
-- **`main_game.py`**: The entry point. Contains the 3D projection math, DDA rendering engine, and the main display/update loops.
-- **`config.py`**: Central configuration for window size, physics constants, speeds, and colors.
-- **`player.py`**: Handles the skateboarder's physics (gravity, jumping, sliding), lane movement, and 2D character rendering.
-- **`obstacles.py`**: Manages the spawning, movement, and collision detection of 3D obstacles (Ramps, Rails, Boxes).
-- **`scoring.py`**: Tracks distance, multipliers, and handles the level-up progression loop.
-- **`environment.py`**: Handles general environmental states, camera toggles, and background eras.
+- **`main_game.py`**: The entry point. Contains the main display/update loops, background rendering, and camera math.
+- **`config.py`**: Central configuration for window size, physics constants, and colors.
+- **`player.py`**: Handles the skateboarders physics (gravity, jumping, sliding), lane movement, and character drawing.
+- **`obstacles.py`**: Manages the spawning, movement, and collision detection of obstacles (Boxes, Barriers, Cones) and life tokens.
+- **`scoring.py`**: Tracks distance, multipliers, zone bonuses, and level-up progression.
+- **`environment.py`**: Handles game state, camera toggles, and weather/environment updates.
 
 ## ⚙️ Prerequisites & Installation
 
@@ -47,3 +40,10 @@ Make sure you have Python 3 installed. Then install the required PyOpenGL librar
 
 ```bash
 pip install PyOpenGL PyOpenGL_accelerate
+```
+
+## 🎮 How to Run
+
+```bash
+python3 main_game.py
+```
