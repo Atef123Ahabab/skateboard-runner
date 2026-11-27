@@ -3,10 +3,10 @@ from OpenGL.GLUT import *
 from OpenGL.GLU import *
 import random
 import math
-import naimur
-import sami
-import tithi
-import Atef
+import player
+import obstacles
+import scoring
+import environment
 W_WIDTH, W_HEIGHT = 1200, 800
 game_state = "playing"
 game_time = 0
